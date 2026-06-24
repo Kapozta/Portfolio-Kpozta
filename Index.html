@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<meta charset="utf-8">
+<title>Portafolio de Kpozta - Inicio</title>
+	<link rel="stylesheet" href="StylesPortfolio.css">
+	<link rel="icon" type="image/png" href="Iconopestaña.png">
+</head>	
+	
+<body>
+	<!-- HERO -->
+<section class="section hero">
+  <img src="Logo Kpozta.jpg" alt="">
+
+	
+	
+</section>
+	
+<!-- BRANDING -->
+<section class="portfolio-item branding">
+    <div class="portfolio-header" onclick="togglePortfolio(this)">
+        <h2>Branding</h2>
+        <span>+</span>
+    </div>
+    <div class="portfolio-content">
+        <div class="work-card" onclick="openPDF('Multimedia index/FICBranding.pdf')">
+            <img src="Multimedia index/FICimg.jpeg" width="100%" alt="">
+            <h3>Aplicación de marca FICC</h3>
+            <p>Reinterpretación de la aplicación de marca del Festival Internacional de la Cultura Campesina.</p>
+        </div>
+        <div class="work-card" onclick="openPDF('Multimedia index/CasaLatenteBranding.pdf')">
+            <img src="Multimedia index/Ballroomimg.png" alt="">
+            <h3>Casa Latente</h3>
+            <p>Un universo de branding inspirado en la fuerza, el brillo y la libertad de la comunidad ballroom</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ILUSTRACIÓN -->
+<section class="portfolio-item ilustracion">
+    <div class="portfolio-header" onclick="togglePortfolio(this)">
+        <h2>Ilustración</h2>
+        <span>+</span>
+    </div>
+
+    <div class="portfolio-content">
+
+        <div class="work-card" onclick="openPDF('PersonajesIlustPort.pdf')">
+            <img src="Multimedia index/Persoimg.png" alt="">
+            <h3>Ilustraciones</h3>
+            <p>Diseño de personajes originales, y otras aplicaciones de ilustración.</p>
+        </div>
+
+        <div class="work-card" onclick="openPDF('TarotIlust.pdf')">
+            <img src="Multimedia index/Tarotimg.png" alt="">
+            <h3>Tarot Rock</h3>
+            <p>Cartas de tarot basadas en el Rock Alternativo colombiano y sus figuras.</p>
+        </div>
+
+        <div class="work-card" onclick="openPDF('FanArtsPort.pdf')">
+            <img src="Multimedia index/FanArtimg.jpg" alt="">
+            <h3>Fan Art</h3>
+            <p>Interpretación artística de personajes.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- DISEÑO WEB -->
+<section class="portfolio-item web">
+
+    <div class="portfolio-header" onclick="togglePortfolio(this)">
+        <h2>Diseño Web</h2>
+        <span>+</span>
+    </div>
+
+    <div class="portfolio-content">
+
+        <div class="work-card" onclick="window.open('https://ficc-integra.netlify.app/','_blank')">
+            <img src="Multimedia index/FICCimg.jpg" alt="">
+            <h3>FICC</h3>
+            <p>Diseño UX/UI para el Festival Internacional de la Cultura Campesina.</p>
+        </div>
+
+
+    </div>
+
+</section>
+<!-- CONTACTO -->
+<section class="section contacto">
+  <h2>Trabajemos juntos</h2>
+  <p>capo.puentes@gmail.com<br>
+		+57 317 235 1557</p>
+	<div class="social-links">
+
+        <a href="https://www.instagram.com/kapozta"
+           target="_blank"
+           aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+	</div>
+</section>
+	<div id="projectModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeProject()">&times;</span>
+
+        <iframe id="pdfViewer"></iframe>
+
+    </div>
+
+</div>
+
+<script>
+/* Animación al hacer scroll */
+const sections = document.querySelectorAll(".section");
+
+function revealSections() {
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    const trigger = window.innerHeight * 0.85;
+
+    if (sectionTop < trigger) {
+      section.classList.add("visible");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealSections);
+revealSections();
+</script>
+	<!-- Botón flotante -->
+<div class="whatsapp-button" onclick="toggleChat()" alt="Escribeme">💬</div>
+
+<!-- Ventana de chat -->
+<div class="whatsapp-chat" id="chatBox" alt="Escribeme">
+  <div class="chat-header">Escríbeme por WhatsApp</div>
+  <textarea id="message" placeholder="Escribe tu mensaje..."></textarea>
+  <button onclick="sendMessage()">Enviar</button>
+</div>
+<script>
+function toggleChat() {
+  const chat = document.getElementById("chatBox");
+  chat.style.display = chat.style.display === "block" ? "none" : "block";
+}
+
+function sendMessage() {
+  const message = document.getElementById("message").value;
+  const phone = "573172351557"; // CAMBIA ESTE NÚMERO
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+}
+</script>
+	<script>
+
+function togglePortfolio(element){
+
+    const item = element.parentElement;
+
+    item.classList.toggle("active");
+
+    const icon = element.querySelector("span");
+
+    if(item.classList.contains("active")){
+        icon.textContent = "−";
+    }else{
+        icon.textContent = "+";
+    }
+}
+
+</script>
+	<script src="JavaPortfolio.js"></script>
+</body>
+</html>
